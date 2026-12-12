@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест по китайскому: HSK 1–2</title>
+<style>
+:root{--bg:#eaf1ef;--cd:#fbfdfc;--tx:#14262b;--mu:#5d7479;--ac:#1f6f64;--ok:#1b7a43;--bd:#b3261e;--ln:#c5d6d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a1c;--cd:#16262a;--tx:#e6f0ee;--mu:#8fa8ac;--ac:#5fc4b2;--ok:#6fd49a;--bd:#ff8f86;--ln:#2a4247}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a1c;--cd:#16262a;--tx:#e6f0ee;--mu:#8fa8ac;--ac:#5fc4b2;--ok:#6fd49a;--bd:#ff8f86;--ln:#2a4247}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 16px 8px;z-index:5;border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.row b{flex:1;font-size:1.05em}
+input[type=range]{width:100%;max-width:760px;display:block;margin:8px auto 2px;accent-color:var(--ac)}
+.mk{display:flex;justify-content:space-between;max-width:760px;margin:0 auto;font-size:.8em;color:var(--mu)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
+.card[hidden]{display:none}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:18px}
+h2{margin:6px 0 2px;font:600 1.45em/1.25 Georgia,"Times New Roman",serif}
+.tg{color:var(--mu);font-size:.9em;margin-bottom:10px}
+.zh{font:1.3em/1.9 "Noto Serif SC","Songti SC","STSong","SimSun",serif;margin:.4em 0}
+.py{display:none}.pyon .py{display:inline;color:var(--mu);font:.65em system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);padding:9px 14px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.b{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.os{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.o{font:1.15em "Noto Serif SC","Songti SC",system-ui,sans-serif}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--cd))}
+.o.no{border-color:var(--bd);background:color-mix(in srgb,var(--bd) 22%,var(--cd))}
+.em{font-size:3em;line-height:1.2}
+.scene{font-size:3.4em;line-height:1.4;text-align:center;letter-spacing:.1em;border:1px solid var(--ln);border-radius:10px;padding:14px;margin:6px 0 10px;background:color-mix(in srgb,var(--ac) 8%,var(--cd))}
+details{margin:10px 0;color:var(--mu)}summary{cursor:pointer;color:var(--tx)}
+.tc{border-top:1px solid var(--ln);padding-top:8px;margin-top:16px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bd{min-height:52px;border-bottom:2px solid var(--ln);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln)}
+.nav button{min-width:120px}
+@media(prefers-reduced-motion:no-preference){.o,.b{transition:background .15s}}
+</style></head><body>
+<div class="top">
+ <div class="row"><b id="nl">1 / 10</b><span id="sc" style="font-size:.85em;color:var(--mu)"></span><button id="pt" aria-pressed="false">Пиньинь: выкл</button></div>
+ <input type="range" id="rg" min="1" max="11" value="1" aria-label="Номер вопроса">
+ <div class="mk"><span>1</span><span>5</span><span>10</span><span>итоги</span></div>
+</div>
+<main id="m"></main>
+<div class="nav"><button id="pv">← Назад</button><button id="nx" class="b">Дальше →</button></div>
+<script>
+const z=(c,p)=>c+'<span class="py"> '+p+'</span>';
+const S=x=>Array.isArray(x)?z(x[0],x[1]):x;
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const $=s=>document.querySelector(s);
+const E=e=>'<span class="em">'+e+'</span>';
+const Q=[
+{t:'Знакомство',h:'Разговор · разминка',sp:[['你好！你叫什么名字？','Nǐ hǎo! Nǐ jiào shénme míngzi?'],['你是哪国人？','Nǐ shì nǎ guó rén?'],['你今年几岁？','Nǐ jīnnián jǐ suì?'],['你会说汉语吗？','Nǐ huì shuō Hànyǔ ma?']],
+ n:'Смотрим, понимает ли вопросы на слух и отвечает ли целым предложением: 我叫…，我是…人，我…岁，我会说一点儿汉语.'},
+{t:'Что на картинке?',h:'Слова · выберите китайское слово',it:[{q:E('🐱'),o:['猫','狗','鱼','鸟'],a:0},{q:E('🍚'),o:['面条','米饭','苹果','茶'],a:1},{q:E('📖'),o:['书','桌子','衣服','手机'],a:0},{q:E('🚌'),o:['飞机','出租车','火车','公共汽车'],a:3}],
+ n:'Слова: кошка, рис, книга, автобус. Если ошибается уже здесь, пропустите грамматику и вернитесь к базовой лексике HSK1.'},
+{t:'Числа, время, деньги',h:'Понимание · выберите правильный вариант',it:[{q:['现在是三点二十分。','Xiànzài shì sān diǎn èrshí fēn.'],o:['3:20','2:30','3:02','12:03'],a:0},{q:['今天五月十八号，星期三。','Jīntiān wǔ yuè shíbā hào, xīngqīsān.'],o:['18 мая, среда','8 мая, суббота','15 мая, четверг','18 июня, среда'],a:0},{q:['这个多少钱？一共四十五块。','Zhège duōshao qián? Yígòng sìshíwǔ kuài.'],o:['45 юаней','14 юаней','55 юаней','4 юаня'],a:0}],
+ n:'Числа до 100, дата и время. Типичная ошибка: путают 十 и 四 в числах 14/40/44.'},
+{t:'Читаем без пиньиня',h:'Чтение',tx:['我家有四口人：爸爸、妈妈、哥哥和我。爸爸是老师，妈妈是医生。哥哥今年十八岁，他在大学学习。我喜欢和哥哥一起打篮球。','Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ. Bàba shì lǎoshī, māma shì yīshēng. Gēge jīnnián shíbā suì, tā zài dàxué xuéxí. Wǒ xǐhuan hé gēge yìqǐ dǎ lánqiú.'],
+ it:[{q:['妈妈做什么工作？','Māma zuò shénme gōngzuò?'],o:['医生','老师','学生','服务员'],a:0},{q:['哥哥在哪儿学习？','Gēge zài nǎr xuéxí?'],o:['大学','医院','公司','商店'],a:0},{q:['我喜欢和谁打篮球？','Wǒ xǐhuan hé shéi dǎ lánqiú?'],o:['爸爸','妈妈','哥哥','老师'],a:2}],
+ n:'Пусть сначала прочитает вслух, потом отвечает. Пиньинь включайте только для проверки.'},
+{t:'Аудирование',h:'Короткий диалог',ls:[['A：你好，你想喝什么？','Nǐ hǎo, nǐ xiǎng hē shénme?'],['B：我想喝一杯咖啡。','Wǒ xiǎng hē yì bēi kāfēi.'],['A：好的。你要吃东西吗？','Hǎo de. Nǐ yào chī dōngxi ma?'],['B：不要，谢谢。多少钱？','Búyào, xièxie. Duōshao qián?'],['A：二十八块。','Èrshíbā kuài.']],
+ it:[{q:'Что хочет выпить посетитель?',o:['Кофе','Чай','Воду','Молоко'],a:0},{q:'Сколько он платит?',o:['28 юаней','18 юаней','38 юаней','8 юаней'],a:0}],
+ n:'Кнопка озвучивает диалог голосом устройства (зависит от браузера). Надёжнее прочитать самой, дважды, в обычном темпе. Транскрипт показывайте после ответов.'},
+{t:'Грамматика',h:'Выберите правильное слово',it:[{q:['我有三___书。','Wǒ yǒu sān ___ shū.'],o:['本','个','杯'],a:0},{q:['我家___学校很近。','Wǒ jiā ___ xuéxiào hěn jìn.'],o:['离','从','在'],a:0},{q:['他现在___看书。','Tā xiànzài ___ kàn shū.'],o:['在','是','有'],a:0}],
+ n:'Счётное слово 本, 离 (расстояние между двумя точками), 在 + глагол (действие сейчас).'},
+{t:'Порядок слов',h:'Соберите предложение',w:['我','明天','想','和','朋友','去','北京'],ok:['我明天想和朋友去北京','明天我想和朋友去北京'],py:'我明天想和朋友去北京。 Wǒ míngtiān xiǎng hé péngyou qù Běijīng.',
+ n:'Время идёт перед сказуемым, 想 перед глаголом, 和朋友 перед 去.'},
+{t:'Опишите картинку',h:'Разговор · с картинкой',sc:'👨‍👩‍👧🐕🌳☀️⚽',sp:[['图片里有谁？','Túpiàn lǐ yǒu shéi?'],['他们在哪儿？今天天气怎么样？','Tāmen zài nǎr? Jīntiān tiānqì zěnmeyàng?'],['你喜欢去公园吗？','Nǐ xǐhuan qù gōngyuán ma?']],
+ n:'Ждём 有, 在 + место, простые описания погоды. Для HSK1–2 достаточно коротких предложений.'},
+{t:'Перевод',h:'С русского на китайский · письменно или устно',tr:[['Сегодня очень жарко.','今天很热。','Jīntiān hěn rè.'],['Я хочу купить два яблока.','我想买两个苹果。','Wǒ xiǎng mǎi liǎng ge píngguǒ.'],['Где твой дом?','你家在哪儿？','Nǐ jiā zài nǎr?']],
+ n:'Возможны другие верные варианты. Смотрим на 很, 两 (а не 二) перед счётным словом, вопросительное слово в конце.'},
+{t:'В магазине',h:'Ролевая игра: вы продавец',sp:[['你好，你想买什么？','Nǐ hǎo, nǐ xiǎng mǎi shénme?'],['你要几个？','Nǐ yào jǐ ge?'],['你喜欢什么颜色？','Nǐ xǐhuan shénme yánsè?'],['一共十二块。','Yígòng shíèr kuài.']],
+ n:'Студентка отвечает как покупатель. Смотрите, переспрашивает ли (请再说一遍), понимает ли 一共, 块, 几, 颜色.'}
+];
+let score=0,ans=0,total=0;
+const main=$('#m');
+Q.forEach((q,i)=>{
+ let h='<h2>'+(i+1)+'. '+q.t+'</h2><div class="tg">'+q.h+'</div>';
+ if(q.sc)h+='<div class="scene" aria-label="Картинка: семья в парке">'+q.sc+'</div>';
+ if(q.tx)h+='<p class="zh">'+S(q.tx)+'</p>';
+ if(q.ls)h+='<button class="b" data-say="'+i+'">▶ Прослушать диалог</button><details><summary>Транскрипт</summary>'+q.ls.map(l=>'<p class="zh">'+S(l)+'</p>').join('')+'</details>';
+ if(q.sp)h+=q.sp.map(l=>'<p class="zh">'+S(l)+'</p>').join('');
+ if(q.it){total+=q.it.length;h+=q.it.map(t=>'<div><p class="zh">'+S(t.q)+'</p><div class="os">'+sh(t.o.map((x,j)=>[x,j])).map(p=>'<button class="o" data-ok="'+(p[1]==t.a?1:0)+'">'+p[0]+'</button>').join('')+'</div></div>').join('')}
+ if(q.w){total++;h+='<div class="bd" id="bd'+i+'"></div><div class="ch" id="ch'+i+'">'+sh(q.w).map(w=>'<button class="o" data-w="'+w+'">'+w+'</button>').join('')+'</div><button class="b" data-chk="'+i+'">Проверить</button> <button data-rst="'+i+'">Сначала</button><p class="zh" id="rs'+i+'"></p>'}
+ if(q.tr)h+=q.tr.map(t=>'<div><p>'+t[0]+'</p><details><summary>Показать ответ</summary><p class="zh">'+z(t[1],t[2])+'</p></details></div>').join('');
+ if(q.n)h+='<details class="tc"><summary>Для преподавателя</summary><p>'+q.n+'</p></details>';
+ const c=document.createElement('section');c.className='card';c.innerHTML=h;main.appendChild(c);
+});
+const TG=Q.map((q,i)=>[q,i]).filter(a=>a[0].sp||a[0].tr),tp={},CM=['Отличный результат: материал HSK1–2 усвоен хорошо, можно переходить к HSK2–3 или повышать темп.','Хороший результат: основа есть, стоит закрепить пару слабых тем из теста и двигаться дальше.','Есть заметные пробелы: рекомендуем повторить базовую лексику, числа и частые конструкции HSK1–2 перед продолжением.','Результат ниже ожидаемого: имеет смысл вернуться к базовому курсу HSK1 и закрепить основы.'];
+const fn=document.createElement('section');fn.className='card';
+fn.innerHTML='<div style="font-size:2.2em;line-height:1" aria-hidden="true">🏁</div><h2>Итоги</h2><div class="tg">Автопроверка и ваша оценка разговорных заданий</div><div id="fr"></div><h3 style="font-size:1.05em;margin:18px 0 4px">Оценка преподавателя</h3>'+TG.map(a=>'<div style="margin:8px 0"><div>'+(a[1]+1)+'. '+a[0].t+'</div><div class="os" data-t="'+a[1]+'">'+['Слабо','Нормально','Уверенно'].map((x,k)=>'<button class="o" data-p="'+k+'">'+x+'</button>').join('')+'</div></div>').join('');
+main.appendChild(fn);
+function fin(){const tg=Object.values(tp),m=total+TG.length*2,s=score+tg.reduce((a,b)=>a+b,0),pc=Math.round(100*s/m);$('#fr').innerHTML='<p style="font-size:2.4em;margin:4px 0;font-family:Georgia,serif">'+s+' / '+m+' <span style="font-size:.5em;color:var(--mu)">'+pc+'%</span></p><p>Автопроверка: '+score+' из '+total+(ans<total?' (отвечено на '+ans+'; остальные считаются как 0)':'')+'. Разговорные задания: '+(tg.length<TG.length?'оценено '+tg.length+' из '+TG.length+', итог пока неполный.':'оценены все.')+'</p><p>'+CM[pc>=85?0:pc>=65?1:pc>=40?2:3]+'</p>'}
+const cards=[...document.querySelectorAll('.card')],rg=$('#rg');
+function upd(){$('#sc').textContent='Верно: '+score+' из '+ans+' (всего '+total+')'}
+function go(n){n=Math.max(0,Math.min(10,n));rg.value=n+1;$('#nl').textContent=n==10?'Итоги':(n+1)+' / 10';cards.forEach((c,i)=>c.hidden=i!=n);if(n==10)fin();scrollTo(0,0)}
+rg.oninput=()=>go(rg.value-1);
+$('#pv').onclick=()=>go(rg.value-2);$('#nx').onclick=()=>go(+rg.value);
+$('#pt').onclick=e=>{const on=document.body.classList.toggle('pyon');e.target.textContent='Пиньинь: '+(on?'вкл':'выкл');e.target.setAttribute('aria-pressed',on)};
+const done={};
+main.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.ok!==undefined){const p=t.parentNode;if(p.dataset.done)return;p.dataset.done=1;ans++;if(t.dataset.ok=='1'){score++;t.classList.add('ok')}else{t.classList.add('no');p.querySelector('[data-ok="1"]').classList.add('ok')}upd();return}
+ if(t.dataset.w!==undefined){const i=cards.indexOf(t.closest('.card'));$(t.parentNode.id=='ch'+i?'#bd'+i:'#ch'+i).appendChild(t);return}
+ if(t.dataset.rst!==undefined){const i=t.dataset.rst;[...$('#bd'+i).children].forEach(b=>$('#ch'+i).appendChild(b));$('#rs'+i).innerHTML='';return}
+ if(t.dataset.chk!==undefined){const i=t.dataset.chk,s=[...$('#bd'+i).children].map(b=>b.dataset.w).join(''),q=Q[i],g=q.ok.includes(s);if(!done[i]){done[i]=1;ans++;if(g)score++;upd()}$('#rs'+i).innerHTML=(g?'✓ ':'✗ ')+z(q.py.split(' ')[0],q.py.split(' ').slice(1).join(' '));return}
+ if(t.dataset.p!==undefined){const p=t.parentNode;[...p.children].forEach(b=>b.classList.remove('ok'));t.classList.add('ok');tp[p.dataset.t]=+t.dataset.p;fin();return}
+ if(t.dataset.say!==undefined){const s=window.speechSynthesis;if(!s){t.textContent='Озвучки нет: прочитайте диалог сами';return}s.cancel();Q[t.dataset.say].ls.forEach(l=>{const u=new SpeechSynthesisUtterance(l[0].slice(2));u.lang='zh-CN';u.rate=.8;s.speak(u)})}
+});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')go(+rg.value);if(e.key=='ArrowLeft')go(rg.value-2)});
+go(0);upd();
+</script></body></html>

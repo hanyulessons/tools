@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест по китайскому: HSK2 → HSK3</title>
+<style>
+:root{--bg:#eaf1ef;--cd:#fbfdfc;--tx:#14262b;--mu:#5d7479;--ac:#1f6f64;--ok:#1b7a43;--bd:#b3261e;--ln:#c5d6d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a1c;--cd:#16262a;--tx:#e6f0ee;--mu:#8fa8ac;--ac:#5fc4b2;--ok:#6fd49a;--bd:#ff8f86;--ln:#2a4247}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a1c;--cd:#16262a;--tx:#e6f0ee;--mu:#8fa8ac;--ac:#5fc4b2;--ok:#6fd49a;--bd:#ff8f86;--ln:#2a4247}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 16px 8px;z-index:5;border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.row b{flex:1;font-size:1.05em}
+input[type=range]{width:100%;max-width:760px;display:block;margin:8px auto 2px;accent-color:var(--ac)}
+.mk{display:flex;justify-content:space-between;max-width:760px;margin:0 auto;font-size:.8em;color:var(--mu)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
+.card[hidden]{display:none}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:18px}
+h2{margin:6px 0 2px;font:600 1.45em/1.25 Georgia,"Times New Roman",serif}
+.tg{color:var(--mu);font-size:.9em;margin-bottom:10px}
+.zh{font:1.3em/1.9 "Noto Serif SC","Songti SC","STSong","SimSun",serif;margin:.4em 0}
+.py{display:none}.pyon .py{display:inline;color:var(--mu);font:.65em system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);padding:9px 14px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.b{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.os{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.o{font:1.15em "Noto Serif SC","Songti SC",system-ui,sans-serif}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--cd))}
+.o.no{border-color:var(--bd);background:color-mix(in srgb,var(--bd) 22%,var(--cd))}
+.em{font-size:3em;line-height:1.2}
+.scene{font-size:3.4em;line-height:1.4;text-align:center;letter-spacing:.1em;border:1px solid var(--ln);border-radius:10px;padding:14px;margin:6px 0 10px;background:color-mix(in srgb,var(--ac) 8%,var(--cd))}
+.hd{font-size:2.2em;line-height:1}
+details{margin:10px 0;color:var(--mu)}summary{cursor:pointer;color:var(--tx)}
+.tc{border-top:1px solid var(--ln);padding-top:8px;margin-top:16px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bd{min-height:52px;border-bottom:2px solid var(--ln);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln)}
+.nav button{min-width:120px}
+@media(prefers-reduced-motion:no-preference){.o,.b{transition:background .15s}}
+</style></head><body>
+<div class="top">
+ <div class="row"><b id="nl">1 / 10</b><span id="sc" style="font-size:.85em;color:var(--mu)"></span><button id="pt" aria-pressed="false">Пиньинь: выкл</button></div>
+ <input type="range" id="rg" min="1" max="11" value="1" aria-label="Номер вопроса">
+ <div class="mk"><span>1</span><span>5</span><span>10</span><span>итоги</span></div>
+</div>
+<main id="m"></main>
+<div class="nav"><button id="pv">← Назад</button><button id="nx" class="b">Дальше →</button></div>
+<script>
+const z=(c,p)=>c+'<span class="py"> '+p+'</span>';
+const S=x=>Array.isArray(x)?z(x[0],x[1]):x;
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const $=s=>document.querySelector(s);
+const E=e=>'<span class="em">'+e+'</span>';
+const Q=[
+{e:'👋',t:'Знакомство',h:'Разговор · разминка',sp:[['你叫什么名字？你是哪国人？','Nǐ jiào shénme míngzi? Nǐ shì nǎ guó rén?'],['你现在住在哪儿？','Nǐ xiànzài zhù zài nǎr?'],['你会说什么语言？','Nǐ huì shuō shénme yǔyán?'],['你为什么学汉语？','Nǐ wèishénme xué Hànyǔ?']],
+ n:'Слушайте беглость и тоны. Уровень HSK3: ответ целым предложением, а не одним словом; есть 因为…所以…, 觉得, 想.'},
+{e:'📖',t:'Читаем без пиньиня',h:'Чтение',sc:'🏢🚇🌳🎬✈️',tx:['我叫小李，今年二十五岁，住在北京。我在一家公司工作，每天早上七点起床，坐地铁去上班。我觉得工作有点儿累，所以周末常常和朋友去公园玩，有时候也去看电影。下个月我想去上海旅游。','Wǒ jiào Xiǎo Lǐ, jīnnián èrshíwǔ suì, zhù zài Běijīng. Wǒ zài yì jiā gōngsī gōngzuò, měitiān zǎoshang qī diǎn qǐchuáng, zuò dìtiě qù shàngbān. Wǒ juéde gōngzuò yǒudiǎnr lèi, suǒyǐ zhōumò chángcháng hé péngyou qù gōngyuán wán, yǒu shíhou yě qù kàn diànyǐng. Xià ge yuè wǒ xiǎng qù Shànghǎi lǚyóu.'],
+ it:[{q:['小李怎么去上班？','Xiǎo Lǐ zěnme qù shàngbān?'],o:['开车','坐地铁','骑自行车','走路'],a:1},{q:['小李为什么周末去公园？','Xiǎo Lǐ wèishénme zhōumò qù gōngyuán?'],o:['因为他喜欢工作','因为他觉得工作有点儿累','因为他住在公园','因为他没有朋友'],a:1},{q:['下个月他想去哪儿？','Xià ge yuè tā xiǎng qù nǎr?'],o:['北京','上海','公园','电影院'],a:1}],
+ n:'Сначала пусть прочитает вслух (тоны, незнакомые иероглифы), потом отвечает. Пиньинь включайте только для проверки.'},
+{e:'🎧',t:'Аудирование',h:'Короткий диалог',sc:'📱🎬🍿',ls:[['A：你好，小王，你周末有空吗？','Nǐ hǎo, Xiǎo Wáng, nǐ zhōumò yǒu kòng ma?'],['B：有空。怎么了？','Yǒu kòng. Zěnme le?'],['A：我想去看电影，你想和我一起去吗？','Wǒ xiǎng qù kàn diànyǐng, nǐ xiǎng hé wǒ yìqǐ qù ma?'],['B：好啊！什么时候去？','Hǎo a! Shénme shíhou qù?'],['A：星期六下午三点，在电影院门口见面。','Xīngqīliù xiàwǔ sān diǎn, zài diànyǐngyuàn ménkǒu jiànmiàn.'],['B：好的，那我们星期六见。','Hǎo de, nà wǒmen Xīngqīliù jiàn.']],
+ it:[{q:'Куда они хотят пойти?',o:['В кино','В парк','В магазин','В кафе'],a:0},{q:'Когда и где они встречаются?',o:['В субботу в 3 часа дня у входа в кинотеатр','В воскресенье в 3 часа у школы','В субботу в 5 вечера в парке','В пятницу утром в кафе'],a:0}],
+ n:'Кнопка озвучивает диалог голосом устройства (зависит от браузера). Надёжнее прочитать самой: дважды, в обычном темпе. Транскрипт показывайте после ответов.'},
+{e:'🖼️',t:'Что на картинке?',h:'Слова · выберите китайское слово',it:[{q:E('🍉'),o:['西瓜','苹果','面包','鸡蛋'],a:0},{q:E('🚲'),o:['自行车','飞机','出租车','火车'],a:0},{q:E('⌚'),o:['手表','眼镜','帽子','鞋'],a:0},{q:E('🌧️'),o:['下雪','下雨','刮风','晴天'],a:1}],
+ n:'Слова: арбуз, велосипед, часы, дождь. Слова верхней границы HSK2, которые часто путают.'},
+{e:'✍️',t:'Грамматика',h:'Выберите правильное слово',it:[{q:['他汉语说___很好。','Tā Hànyǔ shuō ___ hěn hǎo.'],o:['的','得','地'],a:1},{q:['今天比昨天___冷。','Jīntiān bǐ zuótiān ___ lěng.'],o:['更','很','太'],a:0},{q:['我去___北京，那里很漂亮。','Wǒ qù ___ Běijīng, nàlǐ hěn piàoliang.'],o:['过','着','在'],a:0}],
+ n:'Проверяет 得 (дополнение степени), 比 + 更 (после 比 нельзя 很) и 过 (опыт).'},
+{e:'🧩',t:'Порядок слов',h:'Соберите предложение',w:['我','昨天','和','朋友','一起','看','了','电影'],ok:['我昨天和朋友一起看了电影','昨天我和朋友一起看了电影'],py:'我昨天和朋友一起看了电影。 Wǒ zuótiān hé péngyou yìqǐ kàn le diànyǐng.',
+ n:'Обстоятельства (время, 和…一起) идут перед глаголом, 了 после глагола.'},
+{e:'💬',t:'Рассказ о жизни',h:'Разговор',sc:'🏖️✈️🧳🗺️',sp:[['你周末常常做什么？','Nǐ zhōumò chángcháng zuò shénme?'],['你上次旅游去了哪儿？','Nǐ shàng cì lǚyóu qù le nǎr?'],['你觉得汉语难不难？为什么？','Nǐ juéde Hànyǔ nán bu nán? Wèishénme?']],
+ n:'Уточняйте: 然后呢？ 为什么？ Смотрите, использует ли 了 и 过 для прошедшего, связывает ли предложения.'},
+{e:'🏞️',t:'Опишите картинку',h:'Разговор · с картинкой',sc:'🧑‍🤝‍🧑🚲🌸🌳🧺☀️',sp:[['图片里有谁？他们在做什么？','Túpiàn lǐ yǒu shéi? Tāmen zài zuò shénme?'],['你喜欢这个地方吗？为什么？','Nǐ xǐhuan zhège dìfang ma? Wèishénme?']],
+ n:'Ждём 在 + глагол, 有, лексику места и действий.'},
+{e:'🔁',t:'Перевод',h:'С русского на китайский · письменно или устно',tr:[['Вчера я два часа делал домашнее задание.','昨天我做了两个小时作业。','Zuótiān wǒ zuò le liǎng ge xiǎoshí zuòyè.'],['Я думаю, что китайский не очень трудный.','我觉得汉语不太难。','Wǒ juéde Hànyǔ bú tài nán.'],['Мой друг живёт рядом с университетом.','我朋友住在大学附近。','Wǒ péngyou zhù zài dàxué fùjìn.']],
+ n:'Возможны другие верные варианты, смотрите на структуру: количество времени после глагола с 了, 觉得, 附近.'},
+{e:'🍜',t:'В ресторане',h:'Ролевая игра: вы официант',sc:'🍜🥟🍵🥢',sp:[['你好，几位？','Nǐ hǎo, jǐ wèi?'],['你想吃什么？','Nǐ xiǎng chī shénme?'],['你要喝点儿什么？','Nǐ yào hē diǎnr shénme?'],['一共六十八块。','Yígòng liùshíbā kuài.']],
+ n:'Студентка отвечает как посетитель. Смотрите на реакцию на живую речь: переспрашивает ли она (请再说一遍), знает ли 一共, 块, 要.'}
+];
+let score=0,ans=0,total=0;
+const main=$('#m');
+Q.forEach((q,i)=>{
+ let h='<div class="hd" aria-hidden="true">'+q.e+'</div><h2>'+(i+1)+'. '+q.t+'</h2><div class="tg">'+q.h+'</div>';
+ if(q.sc)h+='<div class="scene" aria-hidden="true">'+q.sc+'</div>';
+ if(q.tx)h+='<p class="zh">'+S(q.tx)+'</p>';
+ if(q.ls)h+='<button class="b" data-say="'+i+'">▶ Прослушать диалог</button><details><summary>Транскрипт</summary>'+q.ls.map(l=>'<p class="zh">'+S(l)+'</p>').join('')+'</details>';
+ if(q.sp)h+=q.sp.map(l=>'<p class="zh">'+S(l)+'</p>').join('');
+ if(q.it){total+=q.it.length;h+=q.it.map(t=>'<div><p class="zh">'+S(t.q)+'</p><div class="os">'+sh(t.o.map((x,j)=>[x,j])).map(p=>'<button class="o" data-ok="'+(p[1]==t.a?1:0)+'">'+p[0]+'</button>').join('')+'</div></div>').join('')}
+ if(q.w){total++;h+='<div class="bd" id="bd'+i+'"></div><div class="ch" id="ch'+i+'">'+sh(q.w).map(w=>'<button class="o" data-w="'+w+'">'+w+'</button>').join('')+'</div><button class="b" data-chk="'+i+'">Проверить</button> <button data-rst="'+i+'">Сначала</button><p class="zh" id="rs'+i+'"></p>'}
+ if(q.tr)h+=q.tr.map(t=>'<div><p>'+t[0]+'</p><details><summary>Показать ответ</summary><p class="zh">'+z(t[1],t[2])+'</p></details></div>').join('');
+ if(q.n)h+='<details class="tc"><summary>Для преподавателя</summary><p>'+q.n+'</p></details>';
+ const c=document.createElement('section');c.className='card';c.innerHTML=h;main.appendChild(c);
+});
+const TG=Q.map((q,i)=>[q,i]).filter(a=>a[0].sp||a[0].tr),tp={},CM=['Отличный результат: база HSK2 прочная, можно уверенно начинать HSK3 с нового материала и только точечно повторять слабые места.','Хороший результат: для старта HSK3 уровень достаточный. Разберите ошибки из теста и по ходу курса подтягивайте эти темы.','Есть пробелы в HSK2. Лучше начать HSK3 с повторения слабых тем (грамматика, лексика) и идти чуть медленнее.','Результат ниже ожидаемого: перед HSK3 стоит вернуться к основам HSK2 и закрепить лексику и базовую грамматику.'];
+const fn=document.createElement('section');fn.className='card';
+fn.innerHTML='<div style="font-size:2.2em;line-height:1" aria-hidden="true">🏁</div><h2>Итоги</h2><div class="tg">Автопроверка и ваша оценка разговорных заданий</div><div id="fr"></div><h3 style="font-size:1.05em;margin:18px 0 4px">Оценка преподавателя</h3>'+TG.map(a=>'<div style="margin:8px 0"><div>'+(a[1]+1)+'. '+a[0].t+'</div><div class="os" data-t="'+a[1]+'">'+['Слабо','Нормально','Уверенно'].map((x,k)=>'<button class="o" data-p="'+k+'">'+x+'</button>').join('')+'</div></div>').join('');
+main.appendChild(fn);
+function fin(){const tg=Object.values(tp),m=total+TG.length*2,s=score+tg.reduce((a,b)=>a+b,0),pc=Math.round(100*s/m);$('#fr').innerHTML='<p style="font-size:2.4em;margin:4px 0;font-family:Georgia,serif">'+s+' / '+m+' <span style="font-size:.5em;color:var(--mu)">'+pc+'%</span></p><p>Автопроверка: '+score+' из '+total+(ans<total?' (отвечено на '+ans+'; остальные считаются как 0)':'')+'. Разговорные задания: '+(tg.length<TG.length?'оценено '+tg.length+' из '+TG.length+', итог пока неполный.':'оценены все.')+'</p><p>'+CM[pc>=85?0:pc>=65?1:pc>=40?2:3]+'</p>'}
+const cards=[...document.querySelectorAll('.card')],rg=$('#rg');
+function upd(){$('#sc').textContent='Верно: '+score+' из '+ans+' (всего '+total+')'}
+function go(n){n=Math.max(0,Math.min(10,n));rg.value=n+1;$('#nl').textContent=n==10?'Итоги':(n+1)+' / 10';cards.forEach((c,i)=>c.hidden=i!=n);if(n==10)fin();scrollTo(0,0)}
+rg.oninput=()=>go(rg.value-1);
+$('#pv').onclick=()=>go(rg.value-2);$('#nx').onclick=()=>go(+rg.value);
+$('#pt').onclick=e=>{const on=document.body.classList.toggle('pyon');e.target.textContent='Пиньинь: '+(on?'вкл':'выкл');e.target.setAttribute('aria-pressed',on)};
+const done={};
+main.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.ok!==undefined){const p=t.parentNode;if(p.dataset.done)return;p.dataset.done=1;ans++;if(t.dataset.ok=='1'){score++;t.classList.add('ok')}else{t.classList.add('no');p.querySelector('[data-ok="1"]').classList.add('ok')}upd();return}
+ if(t.dataset.w!==undefined){const i=cards.indexOf(t.closest('.card'));$(t.parentNode.id=='ch'+i?'#bd'+i:'#ch'+i).appendChild(t);return}
+ if(t.dataset.rst!==undefined){const i=t.dataset.rst;[...$('#bd'+i).children].forEach(b=>$('#ch'+i).appendChild(b));$('#rs'+i).innerHTML='';return}
+ if(t.dataset.chk!==undefined){const i=t.dataset.chk,s=[...$('#bd'+i).children].map(b=>b.dataset.w).join(''),q=Q[i],g=q.ok.includes(s);if(!done[i]){done[i]=1;ans++;if(g)score++;upd()}$('#rs'+i).innerHTML=(g?'✓ ':'✗ ')+z(q.py.split(' ')[0],q.py.split(' ').slice(1).join(' '));return}
+ if(t.dataset.p!==undefined){const p=t.parentNode;[...p.children].forEach(b=>b.classList.remove('ok'));t.classList.add('ok');tp[p.dataset.t]=+t.dataset.p;fin();return}
+ if(t.dataset.say!==undefined){const s=window.speechSynthesis;if(!s){t.textContent='Озвучки нет: прочитайте диалог сами';return}s.cancel();Q[t.dataset.say].ls.forEach(l=>{const u=new SpeechSynthesisUtterance(l[0].slice(2));u.lang='zh-CN';u.rate=.8;s.speak(u)})}
+});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')go(+rg.value);if(e.key=='ArrowLeft')go(rg.value-2)});
+go(0);upd();
+</script></body></html>
